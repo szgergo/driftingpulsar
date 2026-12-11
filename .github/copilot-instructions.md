@@ -1,20 +1,21 @@
 # Drifting Pulsar — Copilot Instructions
 
-## Repository nature
+## Repository status and commands
 
-This repository currently contains **design and research only** — no source code, no build system, no tests, no package manifests. Do not create, invent, or scaffold any of these unless explicitly asked. There is nothing to lint, build, or run.
+This repository contains **design and research documents only** — no source code, build system, tests, linter, or package manifests. There are currently no build, test, lint, or single-test commands. Do not create or scaffold implementation files or tooling unless explicitly asked to write or sketch code. When explicitly asked for code, provide it inline in the response (or in the product brief's CLI/language sketch sections if asked to update docs); do not add source files, Cargo manifests, or tooling to the repository unless the user explicitly requests creating files.
 
-The product being designed is *Drifting Pulsar*: a seasonal, open-source, developer-focused coding game where the player's local machine acts as an "observer node" anchoring part of a simulated GPU-like computational planet. The intended implementation language is **Rust** (small CLI + local file watcher + locally-simulated world), but no Rust code, build files, or project structure exist yet. This language choice is architectural context for design discussions only — do not draft code stubs, Cargo.toml sketches, module layouts, or type signatures unless the user explicitly requests "write code" or "sketch implementation".
+## Product architecture
 
-## Layout
+*Drifting Pulsar* is a seasonal, open-source coding game where a player's local machine acts as an observer node anchoring part of a GPU-like computational planet. The intended product is a small Rust CLI, a local file watcher, and a locally simulated world; this is design context, not permission to invent implementation structure.
 
-- `README.md` — placeholder only.
-- `docs/summary.md` — the **canonical product brief**. Read this first for any design question. Covers the premise, world laws, learning targets, language sketch, CLI sketch, tone, and MVP scope.
-- `docs/research/00-index.md` — research map. Read this before opening any other research file; it explains source tiering, cross-cutting themes, and how to map a lore concept to a primary source.
-- `docs/research/03..08-*.md` — topic deep-dives (GPU/CUDA, Apple MLX, world simulation LOD/AoI, ownership/region types, lazy graph execution, SIMD). Each opens with a "Reading Order" section.
-- `docs/research/gpu_gmmu_bottlenecks/` — sub-folder of GPU MMU / bottleneck notes referenced from file 03.
+Players edit local challenge files, including `.dp` directives; the intended CLI and watcher provide immediate local validation and connect their work to the simulated planetary scheduler. Local execution is fast, deterministic, and debuggable, while planetary work is asynchronous and resource-constrained. The MVP simulates the planetary runtime and apparent other-player activity locally. The language begins as a simple ancient protocol and can evolve toward coherence-aware constraints, not a full compiler or fake ISA.
 
-Files numbered `01-` and `02-` were intentionally removed (distributed systems, hosting). See `00-index.md` "MVP Scope Update" — do **not** re-add distributed-systems or hosting/backend material to the MVP design.
+## Documentation map
+
+- `README.md` is a placeholder.
+- `docs/research/summary.md` is the **canonical product brief**. Read it first for design questions; it covers the premise, world laws, learning targets, language and CLI sketches, tone, research basis, and MVP scope.
+- `docs/research/gpu_programming/00-index.md` is the main research index. Read it before topic research; it explains source tiers and cross-cutting themes.
+- Topic research lives in subdirectories under `docs/research/`. Use each directory's `00-index.md` and the topic files' "Reading Order" sections when present.
 
 ## Hard MVP constraints (do not violate when proposing designs)
 
@@ -26,9 +27,9 @@ The MVP is **local-only**. Any proposal that requires the following is out of sc
 - Mandatory CUDA, MLX, GPU hardware, or a custom IDE/editor.
 - Long artificial waits, pay-to-win timers, or anything that blocks local progression.
 
-"Shared world" feel (echoes, other-engineer artifacts, scheduler pressure) must be **simulated locally** in the MVP using deterministic seeded RNG + scripted templates — never via real networking.
+"Shared world" feel (echoes, other-engineer artifacts, scheduler pressure) must be **simulated locally** in the MVP using deterministic seeded RNG and scripted templates — never via real networking.
 
-## Design conventions (from `docs/summary.md`)
+## Design conventions (from `docs/research/summary.md`)
 
 - **Fun first, learning second.** Never frame mechanics as lessons ("this teaches GPU coalescing"). The world should *behave* according to GPU/distributed-systems rules so players internalize them through play.
 - **Tone:** cold, technical, mysterious, atmospheric. Log lines look like machine output, e.g.
@@ -39,27 +40,26 @@ The MVP is **local-only**. Any proposal that requires the following is out of sc
   ```
 - **Lore-coded terminology** over generic dev terms. A daemon is an *observer node* / *reality anchor* / *synchronization relay*. `dp anchor`, `dp watch`, `dp submit`, `dp logs` are the CLI sketch — keep new commands consistent with this vocabulary.
 - **Custom language (`.dp` files)** starts as a simple "ancient protocol" (e.g. `observe reactor_alpha`, `maintain pressure below 40`) and grows over time. Do **not** propose starting with a full compiler or fake ISA.
-- **"Coherence ownership"**, not memory ownership, is the language's intended core constraint system — inspired by Rust's borrow checker but encoding observation/locality/synchronization as the scarce resource. See `docs/research/06-language-design-ownership-region-types.md`.
+- **"Coherence ownership"**, not memory ownership, is the language's intended core constraint system — inspired by Rust's borrow checker but encoding observation/locality/synchronization as the scarce resource. See `docs/research/gpu_programming/06-language-design-ownership-region-types.md`.
 - **Dual-layer execution:** local = instant, deterministic, debuggable; planetary = shared, persistent, async, resource-constrained (locally simulated in MVP). Local testing must always be fast.
 
 ## When designing new mechanics
 
-`docs/research/00-index.md` documents the intended workflow: lore concept → map to one of the four cross-cutting themes (Lazy Graph Execution, Coherence/Ownership, GPU Mental Model, Game DSL Precedent) → open the relevant topic file → cite the primary source. Every mechanic should rest on at least one citation already present in the research corpus. If no existing citation supports a proposed mechanic, either (a) propose adding a new Tier 1–4 source to the relevant research file, or (b) drop the mechanic. Do not propose uncited mechanics.
+`docs/research/gpu_programming/00-index.md` documents the intended workflow: lore concept → map to a cross-cutting theme → open the relevant topic file → cite a primary source. Every proposed mechanic must rest on at least one citation already present in the research corpus. If none supports it, propose a verifiable Tier 1–4 source for the relevant research topic or drop the mechanic.
 
-**Source tier preference** (from `00-index.md`): Prefer Tier 1–4 sources (official documentation, practitioner books, conference talks, engineer blogs) over Tier 5 (research papers). If unsure of a source's tier, check the source tiering section in `docs/research/00-index.md` before citing.
+Prefer Tier 1–4 sources (official documentation, practitioner books, conference talks, and engineer blogs) over Tier 5 research papers. Check the source-tiering section of the research index when unsure. Distinguish documented source behavior from design inference, and do not invent claims or citations.
 
 ## Editing the research files
 
-- The research files are a **living document** (per the bottom of `00-index.md`). Update them in place when adding or correcting claims, and keep citations to verifiable primary sources.
+- The research files are a **living document**. Update them in place when adding or correcting claims, and keep citations to verifiable primary sources.
 - Preserve the "Reading Order" and "⚠️ 2026 Update" sections at the top of files that have them.
-- Do not add implementation guidance to research files — they are explicitly the *why* and *how*, not the *what to code*.
-- If you want to propose a new mechanic based on a research claim, add the mechanic to the product brief (`docs/summary.md`) and link to the relevant research claim in the "Research Basis" section of the brief. Do not add mechanics to the research files themselves.
+- Research files explain how underlying systems (GPUs, schedulers, distributed systems) behave and why that matters for the design. They must not contain code, CLI/API designs, data structures, or step-by-step implementation plans for Drifting Pulsar.
+- If you want to propose a new mechanic based on a research claim, add it to the product brief (`docs/research/summary.md`) and link the relevant claim in its "Research Basis" section. Do not add mechanics to research files.
 - If you want to propose a new mechanic that is not directly supported by an existing research claim, either (a) propose a new claim with a verifiable primary source in the relevant research file, or (b) drop the mechanic. Do not propose uncited mechanics.
-- If you want to propose a new mechanic that is based on a research claim but requires an additional leap of inference, add the mechanic to the product brief (`docs/summary.md`) and link to the relevant research claim in the "Research Basis" section of the brief. Do not add mechanics to the research files themselves.
-- Always use links and credible sources whenever you answer a question, or research, plan something. Never make up unverifiable claims or mechanics. If you are unsure about a claim, mechanic, or source, flag it rather than inventing details.
-- Every question based on code must be answered with traceable file name, line number, and code snippet citations. Do not answer code questions with invented code or unverifiable claims.
-- Try to use context7 and Microsoft Academic Search to find credible sources for any claim or mechanic you propose. If you cannot find a credible source, flag the claim rather than inventing it.
+- If a proposed mechanic requires an additional leap of inference from a research claim, add it to the product brief (`docs/research/summary.md`) and label/link the basis in its "Research Basis" section.
+- Use links and credible sources for factual research claims. Flag claims or sources that cannot be verified instead of presenting them as fact.
+- Every question based on code must be answered with traceable file name, line number, and code snippet citations. If the question concerns code and no code exists in the repository, state that the repo contains no implementation and point to the relevant design document instead. Do not answer code questions with invented code or unverifiable claims.
 - Prefer in-depth articles to research papers since this is not a scientific project, rather a game design project that requires credible, verifiable claims to support design decisions. If you do cite a research paper, make sure to link to the full text and cite specific sections, not just the abstract or a summary.
-- For researches, always create a new directory under docs/research/ with a descriptive name and a 00-index.md that explains the research topic, its relevance to the project, and the source tiering for that topic. Do not add research files directly under docs/research/ without a dedicated subdirectory.
-- For design discussions, always link to the relevant research claims in the "Research Basis" section of the product brief (`docs/summary.md`). Do not add design discussions to the research files themselves.
+- For a new research topic, create a descriptive subdirectory under `docs/research/` with a `00-index.md` explaining the topic, project relevance, and source tiering. Do not add topic research files directly under `docs/research/`.
+- For design discussions, link supporting research in the "Research Basis" section of the product brief (`docs/research/summary.md`); do not add design proposals to research files.
 
