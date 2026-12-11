@@ -4,7 +4,7 @@
 > scripts, a partial glyph legend, and a temporal-variation study of the same
 > script during a Radiant Ripple event. All interpretations below are
 > **probabilistic** — meaning is operational and context-dependent (see
-> [drifting-pulsar-proto-lang.md](../drifting-pulsar-proto-lang.md)).
+> [drifting-pulsar-proto-lang.md](../gpu_programming/drifting-pulsar-proto-lang.md)).
 
 ---
 
@@ -187,5 +187,5 @@ Implications for interpretation:
   symmetric (every hidden glyph appears) or selective?
 
 These questions should be tracked against the operational/semantic framing in
-[drifting-pulsar-proto-lang.md](../drifting-pulsar-proto-lang.md) and resolved
+[drifting-pulsar-proto-lang.md](../gpu_programming/drifting-pulsar-proto-lang.md) and resolved
 only with verifiable in-world observations, never invented.

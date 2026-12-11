@@ -19,14 +19,9 @@ Each topic file opens with a **"Reading Order"** section that ranks sources by r
 
 ---
 
-## ⚠️ MVP Scope Update
+## MVP Scope
 
-The MVP is **local-only** with simulated other-player activity (see `../summary.md` final section). As a consequence, two earlier research files have been removed from this folder:
-
-- ~~`01-distributed-systems.md`~~ — CRDTs, vector clocks, gossip, consensus, real distributed substrate. **Removed.** Not relevant for the MVP because there is no real cross-player synchronization; "other players" are simulated locally. Re-introduce when the post-MVP networked planet is on the roadmap.
-- ~~`02-hosting-and-production.md`~~ — Fly.io / Cloud Run / Hetzner / Neon / Spring Boot deployment. **Removed.** The MVP has no backend to host. Re-introduce when post-MVP infrastructure design begins.
-
-The remaining five files inform the **in-game world's lore, mechanics, and player-facing language** — these are relevant regardless of whether the world is real-distributed or locally-simulated, because the *fiction* of a distributed computational planet still has to feel right.
+The MVP is **local-only** with simulated other-player activity (see `../summary.md`). Real cross-player synchronization and backend hosting are outside the current scope. The six files numbered 03–08 inform the **in-game world's lore, mechanics, and player-facing language** — these are relevant regardless of whether the world is real-distributed or locally-simulated, because the *fiction* of a distributed computational planet still has to feel right.
 
 ---
 
@@ -43,6 +38,10 @@ The remaining five files inform the **in-game world's lore, mechanics, and playe
 | 08 | `08-simd-visual-explainer.md` | SIMD: a visual explainer | Flynn's taxonomy, lanes & vector registers, x86 (MMX→SSE→AVX→AVX-512→AVX10), ARM NEON & SVE/SVE2, RISC-V V, AltiVec; AoS vs SoA vs AoSoA; shuffles/permutes/masks; SIMD vs SIMT bridge to file 03; programming models (auto-vec, intrinsics, Highway, ISPC, Rust `std::simd` / `wide`); pitfalls. ASCII-diagram heavy. |
 | — | `gpu_gmmu_bottlenecks/` | Sub-folder | GPU MMU and bottleneck notes referenced from file 03. Open the folder's `00-foundation-*.md` files first. |
 | — | `nvidia_open_gpu_kernel_modules/` | Sub-folder | Citation-heavy deep dive into the open-source NVIDIA GPU kernel modules: GSP firmware split, repo structure, `nvidia.ko` lifecycle, CPU↔GSP RPC, satellite modules, ioctl ABI, end-to-end CUDA trace, build system + `conftest.sh`. Primary-source backing for any GPU-mental-model claims in `../summary.md`. Open the folder's `00-index.md` first. |
+
+### Related standalone research
+
+- [`../cache-coherence/00-index.md`](../cache-coherence/00-index.md) — a vendor-comparative research dossier on NVIDIA and AMD GPU cache hierarchies, synchronization scopes, and CPU/GPU coherence.
 
 ---
 
